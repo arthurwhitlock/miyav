@@ -1,6 +1,6 @@
 # Miyav
 
-Cat avatars from a line of text. The same text always gives the same cat.
+Cat avatars from a line of text. The same text always gives the same cat. **[Make one](https://miyav-cats.vercel.app)**
 
 ![A sheet of random cats](docs/cats.png)
 
