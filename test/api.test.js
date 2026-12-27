@@ -32,11 +32,12 @@ test("wrong requests get a clear answer", async () => {
   }
 });
 test("a shared link carries its own cat in the preview", async () => {
-  const r = await get("/c/Mochi-1234?ears=folded&evil=%22%3E%3Cscript%3E"), html = await r.text();
-  assert.match(html, /property="og:title" content="Mochi"/);
+  const r = await get("/c/Captain%20Mochi?ears=folded&evil=%22%3E%3Cscript%3E"), html = await r.text();
+  assert.match(html, /property="og:title" content="Captain Mochi"/);
   const image = html.match(/property="og:image" content="([^"]+)"/)[1].replace(/&#38;/g, "&");
   assert.match(image, /ears=folded/);
   assert.deepEqual(await pngSize(await fetch(image)), [1200, 630]);
   assert.match(html, /app\.js/);
+  assert.match(image, /seed=Captain\+Mochi/);
   assert.doesNotMatch(await (await get("/c/%22%3E%3Cscript%3Ealert(1)")).text(), /<script>alert/);
 });

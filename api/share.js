@@ -14,7 +14,7 @@ export async function GET(request) {
   for (const k of Object.keys(OPTIONS)) if (url.searchParams.has(k)) q.set(k, url.searchParams.get(k));
   try { traits(seed, Object.fromEntries([...q].filter(([k]) => k !== "seed"))); } catch { for (const k of Object.keys(OPTIONS)) q.delete(k); }
   q.set("v", LATEST); q.set("format", "png"); q.set("shape", "card");
-  const image = `${url.origin}/api/cat?${q}`, name = escape(seed.replace(/-\d+$/, ""));
+  const image = `${url.origin}/api/cat?${q}`, name = escape(seed);
   const tags = `<meta property="og:title" content="${name}">
 <meta property="og:description" content="Type a name, get a cat. Same name, same cat.">
 <meta property="og:type" content="website">

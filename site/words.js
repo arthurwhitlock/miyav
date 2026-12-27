@@ -53,4 +53,9 @@ export const PARTS = {
   background: ["Background", "Arka plan", { lavender: ["Lavender", "Lavanta"], sky: ["Sky", "Gökyüzü"], lagoon: ["Lagoon", "Lagün"], sage: ["Sage", "Adaçayı"], butter: ["Butter", "Tereyağı"], peach: ["Peach", "Şeftali"], rose: ["Rose", "Gül"], sand: ["Sand", "Kum"], plum: ["Plum", "Mürdüm"], navy: ["Navy", "Lacivert"], pine: ["Pine", "Çam"], clay: ["Clay", "Kiremit"], none: ["None", "Yok"] }],
 };
 
+// Names for random cats. What you see is the whole seed, so typing it again brings the same cat.
+export const TITLES = {
+  en: ["Captain", "Little", "Professor", "Doctor", "Chef", "Agent", "Major", "Lucky", "Sunday", "Midnight", "Pirate", "Detective", "Cosmic", "Tiny", "Secret", "Pilot", "Mighty", "Cousin", "Judge", "Rocket", "Winter", "Velvet", "Moon", "Golden"],
+  tr: ["Kaptan", "Minik", "Profesör", "Doktor", "Şef", "Ajan", "Binbaşı", "Şanslı", "Pazar", "Gece", "Korsan", "Dedektif", "Kozmik", "Ufak", "Gizli", "Pilot", "Koca", "Kuzen", "Hâkim", "Roket", "Kış", "Kadife", "Ay", "Mahalle"],
+};
 export const NAMES = ["Mochi", "Biscuit", "Noodle", "Simit", "Lokum", "Pamuk", "Zeytin", "Boncuk", "Olive", "Waffle", "Pickle", "Miso", "Toast", "Bean", "Button", "Marble", "Cocoa", "Maple", "Clover", "Pepper", "Muffin", "Peanut", "Pudding", "Sesame", "Truffle", "Dumpling", "Tofu", "Nutmeg", "Bagel", "Crumb", "Kumpir", "Duman", "Minnak", "Karamel", "Limon", "Badem", "Ponpon", "Pasta", "Ravioli", "Soba"];

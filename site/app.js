@@ -1,17 +1,16 @@
 import { cat, LATEST, OPTIONS, traits } from "./generator/index.js";
 import { BACKGROUNDS } from "./generator/v1/colors.js";
 import { apiUrl, arrival, remember, save, shareUrl } from "./host.js";
-import { LILA_SAYS, NAMES, PARTS, TEXT } from "./words.js";
+import { LILA_SAYS, NAMES, PARTS, TEXT, TITLES } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), night = matchMedia("(prefers-color-scheme: dark)");
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 const dice = (n) => crypto.getRandomValues(new Uint32Array(1))[0] % n;
-const newName = () => `${NAMES[dice(NAMES.length)]}-${1000 + dice(9000)}`;
-const shown = (seed) => seed.replace(/-\d{4}$/, ""); // the number only makes the name unique
 
 let lang = stored("lang") ?? (navigator.language?.startsWith("tr") ? "tr" : "en");
 let seed, parts = {}, tab = "pattern", past = [], skipped = 0;
+const newName = () => `${TITLES[lang][dice(24)]} ${NAMES[dice(40)]}`;
 const t = (key) => TEXT[lang][key], word = (pair) => pair[lang === "tr" ? 1 : 0];
 
 // ---------- the cat on stage ----------
@@ -21,7 +20,7 @@ function paint(pop) {
   $("cat").innerHTML = pose();
   $("cat").style.setProperty("--back", back);
   if (pop) { $("cat").classList.remove("pop"); void $("cat").offsetWidth; $("cat").classList.add("pop"); }
-  $("plate").textContent = shown(seed);
+  $("plate").textContent = seed;
   $("back").disabled = !past.length;
   $("reset").hidden = !Object.keys(parts).length;
   $("api").textContent = apiUrl(seed, parts, LATEST);
@@ -41,7 +40,7 @@ function pageColor(hex) {
 function show(nextSeed, nextParts, pop = true) {
   if (seed && (nextSeed !== seed || JSON.stringify(nextParts) !== JSON.stringify(parts))) past = [...past.slice(-49), { seed, parts }];
   seed = nextSeed; parts = nextParts;
-  if (document.activeElement !== $("name")) $("name").value = shown(seed);
+  if (document.activeElement !== $("name")) $("name").value = seed;
   note("fits");
   paint(pop);
 }
@@ -85,12 +84,14 @@ function drawTiles() {
   $("tiles").replaceChildren(...OPTIONS[tab].map(tile), tile(null));
 }
 function drawLitter() {
-  $("litter").replaceChildren(...Array.from({ length: 16 }, () => {
-    const name = newName(), b = document.createElement("button");
+  const names = new Set();
+  while (names.size < 16) names.add(newName());
+  $("litter").replaceChildren(...[...names].map((name) => {
+    const b = document.createElement("button");
     b.type = "button";
     b.innerHTML = cat(name);
-    b.setAttribute("aria-label", shown(name));
-    b.onclick = () => { show(name, {}); lila("adopt"); const next = newName(); b.innerHTML = cat(next); b.setAttribute("aria-label", shown(next)); scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); $("cat").focus({ preventScroll: true }); };
+    b.setAttribute("aria-label", name);
+    b.onclick = () => { show(name, {}); lila("adopt"); const next = newName(); b.innerHTML = cat(next); b.setAttribute("aria-label", next); scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); $("cat").focus({ preventScroll: true }); };
     return b;
   }));
 }
@@ -137,8 +138,8 @@ $("cat").onclick = () => {
   petting = setTimeout(() => { petting = 0; $("cat").classList.remove("purr"); $("cat").innerHTML = pose(); }, 1100);
   lila(seed.toLowerCase() === "lila" ? "lila" : "pet");
 };
-$("again").onclick = () => { skipped++; $("name").blur(); show(newName(), parts); $("name").value = shown(seed); lila(skipped % 12 === 0 ? "picky" : "again"); };
-$("back").onclick = () => { const p = past.pop(); if (!p) return; ({ seed, parts } = p); $("name").value = shown(seed); note("fits"); paint(true); };
+$("again").onclick = () => { skipped++; $("name").blur(); show(newName(), parts); $("name").value = seed; lila(skipped % 12 === 0 ? "picky" : "again"); };
+$("back").onclick = () => { const p = past.pop(); if (!p) return; ({ seed, parts } = p); $("name").value = seed; note("fits"); paint(true); };
 $("name").oninput = () => { const v = $("name").value.trim(); if (v && v !== seed) { show(v, parts, false); if (v.toLowerCase() === "lila") lila("lila"); } };
 $("reset").onclick = () => { show(seed, {}, false); $("tabs").querySelector("[aria-selected=true]").focus(); };
 $("meet").onclick = () => { show("Lila", {}); lila("lila"); scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); };
@@ -152,7 +153,7 @@ async function png(size) {
   return new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"));
 }
 $("png").onclick = async () => {
-  const file = `${shown(seed).normalize("NFKD").replace(/[^\w-]+/g, "") || "cat"}.png`;
+  const file = `${seed.normalize("NFKD").replace(/[^\w-]+/g, "") || "cat"}.png`;
   try { await save(file, await png(1024)); note("saved"); lila("png"); } catch { note("notSaved"); }
 };
 async function copy(text, done) { try { await navigator.clipboard.writeText(text); done(); } catch { note("notCopied", text); } }
