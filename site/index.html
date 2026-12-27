@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miyav cat avatars</title>
+<meta name="description" content="Type a name and get a cat. Same name, same cat. Free profile pictures, drawn in your browser.">
+<!-- preview -->
+<meta property="og:title" content="Miyav cat avatars">
+<meta property="og:description" content="Type a name, get a cat. Same name, same cat.">
+<!-- /preview -->
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="/">Miyav</a>
+  <button id="lang" class="quiet" type="button">Türkçe</button>
+</header>
+
+<main>
+  <section class="stage wrap" aria-labelledby="title">
+    <div class="portrait">
+      <button id="cat" type="button" aria-label="Pet the cat"></button>
+      <p id="plate" aria-live="polite"></p>
+    </div>
+    <div class="talk">
+      <h1 id="title" data-t="title">Make your own cat</h1>
+      <p data-t="intro">Type a name and its cat shows up. The same name always gives the same cat.</p>
+      <label for="name" data-t="name">Name</label>
+      <input id="name" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <div class="row">
+        <button id="again" class="main" type="button" data-t="again">Another cat</button>
+        <button id="back" type="button" data-t="back" disabled>Go back</button>
+      </div>
+      <div class="row">
+        <button id="png" class="dark" type="button" data-t="png">Download PNG</button>
+        <button id="link" type="button" data-t="link">Copy link</button>
+      </div>
+      <p id="note" class="small" role="status" data-t="fits">1024 px square. It fits Discord's circle.</p>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <div class="host wrap" aria-hidden="true">
+      <p id="bubble"></p>
+      <div id="lila"></div>
+      <svg id="paws" viewBox="0 0 260 74"><g fill="#FFFCF8" stroke="#CFBFC1" stroke-width="3"><path d="M10 4h64c4 24 8 40 2 56-6 14-62 14-68 0-6-16-2-32 2-56Z"/><path d="M186 4h64c4 24 8 40 2 56-6 14-62 14-68 0-6-16-2-32 2-56Z"/><path d="M30 46v20M42 48v20M54 46v20M206 46v20M218 48v20M230 46v20" fill="none" stroke-linecap="round"/></g></svg>
+    </div>
+    <section class="wrap" aria-labelledby="dress">
+      <h2 id="dress" data-t="dress">Change a part</h2>
+      <div id="tabs" role="tablist"></div>
+      <div id="tiles" role="group"></div>
+      <button id="reset" class="quiet" type="button" data-t="reset" hidden>Let every part be random again</button>
+    </section>
+    <section class="wrap" aria-labelledby="family">
+      <h2 id="family" data-t="family">Up for adoption</h2>
+      <p data-t="adopt">Tap one to take it home.</p>
+      <div id="litter"></div>
+    </section>
+    <section class="wrap" aria-labelledby="dev">
+      <h2 id="dev" data-t="dev">Use the cats in your own app</h2>
+      <p data-t="api">This address is the picture itself. Change the seed, get another cat.</p>
+      <div class="code"><code id="api"></code><button id="copyapi" type="button" data-t="copy">Copy</button></div>
+      <ul>
+        <li><code>seed</code> <span data-t="pSeed">any text. Use a random value, never an email or a user id.</span></li>
+        <li><code>v</code> <span data-t="pV">keeps today's drawing for good, even if the cats are redrawn later.</span></li>
+        <li><code>format</code> <span data-t="pFormat">svg or png.</span></li>
+        <li><code>size</code> <span data-t="pSize">16 to 1200 pixels.</span></li>
+        <li><code>radius</code> <span data-t="pRadius">0 is square, 50 is a circle.</span></li>
+      </ul>
+    </section>
+    <footer class="wrap">
+      <button id="meet" class="quiet" type="button" data-t="meet">Lila is a real cat. Meet her.</button>
+      <p class="small" data-t="privacy">Your cat is drawn on your own device. This site has no accounts, no cookies and no trackers.</p>
+    </footer>
+  </div>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
