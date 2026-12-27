@@ -4,11 +4,12 @@ import { readFile } from "node:fs/promises";
 import { LATEST, traits, OPTIONS } from "../src/index.js";
 
 const page = readFile(new URL("../site/index.html", import.meta.url), "utf8");
+const decode = (s) => { try { return decodeURIComponent(s); } catch { return ""; } };
 const escape = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function GET(request) {
   const url = new URL(request.url), path = /^\/c\/([^/]+)/.exec(url.pathname)?.[1];
-  const seed = (url.searchParams.get("seed") ?? decodeURIComponent(path ?? "")).slice(0, 100).trim() || "lila";
+  const seed = (url.searchParams.get("seed") ?? decode(path ?? "")).slice(0, 100).trim() || "lila";
   const q = new URLSearchParams({ seed });
   for (const k of Object.keys(OPTIONS)) if (url.searchParams.has(k)) q.set(k, url.searchParams.get(k));
   try { traits(seed, Object.fromEntries([...q].filter(([k]) => k !== "seed"))); } catch { for (const k of Object.keys(OPTIONS)) q.delete(k); }

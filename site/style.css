@@ -68,7 +68,8 @@ ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
 li code { display: inline-block; background: var(--tile); border-radius: 8px; padding: 1px 9px; margin-right: 6px; }
 footer { padding-top: 56px; }
 footer .quiet { padding-left: 0; }
-footer p { color: var(--soft); }
+footer p { color: var(--soft); margin-bottom: 10px; }
+footer a { display: inline-block; padding-block: 8px; color: var(--ink); text-underline-offset: 4px; }
 
 @media (max-width: 760px) {
   .stage { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 0; }

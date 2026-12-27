@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "Cat avatars from a line of text. The same text always gives the same cat.",
+  "license": "SEE LICENSE IN README.md",
+  "repository": "github:arthurwhitlock/miyav",
   "type": "module",
   "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
   "scripts": { "dev": "node scripts/dev.js", "build": "node scripts/build.js", "test": "node --test" },

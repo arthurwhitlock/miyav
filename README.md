@@ -1,6 +1,6 @@
 # Miyav
 
-*Working title.* Cat avatars from a line of text. The same text always gives the same cat.
+Cat avatars from a line of text. The same text always gives the same cat.
 
 ![A sheet of random cats](docs/cats.png)
 
@@ -66,4 +66,6 @@ On Vercel it needs no settings: `vercel.json` has the build, the shared links un
 
 ## Licence
 
-Not chosen yet. The typefaces in `site/fonts` are Grandstander and Nunito, under the SIL Open Font License.
+- **Code:** [MIT](LICENSE).
+- **Drawings:** the cats, Lila included, are under [Creative Commons Attribution 4.0](LICENSE-DRAWINGS). One line on an about page is enough: *Cats by Arthur Whitlock, from [Miyav](https://github.com/arthurwhitlock/miyav), CC BY 4.0.*
+- **Typefaces** in `site/fonts`: Grandstander and Nunito, under the SIL Open Font License beside them.

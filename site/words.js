@@ -7,7 +7,7 @@ export const TEXT = {
     dress: "Change a part", reset: "Let every part be random again", random: "Random", family: "Up for adoption", adopt: "Tap one to take it home.",
     dev: "Use the cats in your own app", api: "This address is the picture itself. Change the seed, get another cat.", copy: "Copy",
     pSeed: "any text. Use a random value, never an email or a user id.", pV: "keeps today's drawing for good, even if the cats are redrawn later.", pFormat: "svg or png.", pSize: "16 to 1200 pixels.", pRadius: "0 is square, 50 is a circle.",
-    meet: "Lila is a real cat. Meet her.", privacy: "Your cat is drawn on your own device. This site has no accounts, no cookies and no trackers.", pet: "Pet the cat",
+    meet: "Lila is a real cat. Meet her.", source: "The code is open on GitHub", privacy: "Your cat is drawn on your own device. This site has no accounts, no cookies and no trackers.", pet: "Pet the cat",
   },
   tr: {
     lang: "English", title: "Kendi kedini yap", intro: "Bir isim yaz, kedisi gelsin. Aynı isim hep aynı kediyi verir.", name: "İsim",
@@ -16,7 +16,7 @@ export const TEXT = {
     dress: "Bir yerini değiştir", reset: "Her şeyi yeniden rastgele yap", random: "Rastgele", family: "Yuva arayanlar", adopt: "Birine dokun, senin olsun.",
     dev: "Kedileri kendi uygulamanda kullan", api: "Bu adres resmin kendisi. seed değişince kedi de değişir.", copy: "Kopyala",
     pSeed: "herhangi bir metin. Rastgele bir değer kullan, e-posta ya da kullanıcı numarası olmasın.", pV: "çizimler sonradan değişse bile bugünkü kediyi korur.", pFormat: "svg ya da png.", pSize: "16 ile 1200 piksel arası.", pRadius: "0 kare, 50 daire.",
-    meet: "Lila gerçek bir kedi. Tanış.", privacy: "Kedin kendi cihazında çiziliyor. Bu sitede hesap, çerez ve takip yok.", pet: "Kediyi sev",
+    meet: "Lila gerçek bir kedi. Tanış.", source: "Kodu GitHub'da herkese açık", privacy: "Kedin kendi cihazında çiziliyor. Bu sitede hesap, çerez ve takip yok.", pet: "Kediyi sev",
   },
 };
 
